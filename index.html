@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Echt oder Fake? – Artikel und Shops prüfen</title>
+<meta name="description" content="Prüfe verdächtige Angebote, Shops und Nachrichten. Vergleiche Preise und lerne, Fälschungen und Betrug zu erkennen.">
+<meta name="theme-color" content="#6d28d9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Echt oder Fake?">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#eef0fa;--card:#fff;--tx:#161a2b;--mut:#5b6280;--bd:#d9ddf0;--a:#6d28d9;--b:#0891b2;--ok:#16a34a;--mid:#d97706;--bad:#dc2626;--chip:#f3f4fc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0b14;--card:#141729;--tx:#eef0ff;--mut:#9aa1c4;--bd:#272c4a;--a:#a78bfa;--b:#22d3ee;--chip:#1b1f38;--ok:#34d399;--mid:#fbbf24;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#0a0b14;--card:#141729;--tx:#eef0ff;--mut:#9aa1c4;--bd:#272c4a;--a:#a78bfa;--b:#22d3ee;--chip:#1b1f38;--ok:#34d399;--mid:#fbbf24;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+button,a,input,select,textarea{touch-action:manipulation}
+body{margin:0;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 400px at 10% -10%,color-mix(in srgb,var(--a) 28%,transparent),transparent),radial-gradient(800px 400px at 100% 0,color-mix(in srgb,var(--b) 22%,transparent),transparent),var(--bg);background-attachment:fixed}
+main{max-width:720px;margin:0 auto;padding:22px 16px 56px}
+.hero{text-align:center;margin-bottom:22px}
+.logo{font-size:2.6rem}
+h1{font-size:2.1rem;margin:2px 0;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 30px -18px var(--a)}
+.step{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 0 12px}
+.step i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-style:normal;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--bd);background:var(--chip);color:var(--tx);border-radius:99px;padding:8px 13px;font:inherit;font-size:.92rem;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--a)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent;font-weight:700}
+.tip{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--chip);color:var(--mut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label.l{display:block;font-weight:600;font-size:.9rem;margin:0 0 5px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--chip);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+textarea{min-height:72px;resize:vertical}
+.seg{display:flex;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--chip);color:var(--mut);padding:10px;font:inherit;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--a);color:#fff;font-weight:700}
+.drop{display:block;border:2px dashed var(--bd);border-radius:16px;padding:26px 12px;text-align:center;color:var(--mut);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--b);background:var(--chip)}
+.drop b{display:block;font-size:2rem}
+.drop input{display:none}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.th{position:relative;width:92px;height:92px;border-radius:14px;overflow:hidden;border:1px solid var(--bd)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer}
+.btn{width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;box-shadow:0 10px 30px -10px var(--a)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.sm{width:auto;padding:9px 14px;font-size:.9rem;border-radius:12px}
+.ghost{background:var(--chip);color:var(--tx);box-shadow:none;border:1px solid var(--bd)}
+.hint{font-size:.85rem;color:var(--mut);margin:8px 0 0}
+.err{color:var(--bad);font-weight:600}
+.load{display:none;text-align:center;padding:10px}
+.load.on{display:block}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--bd);border-top-color:var(--b);margin:0 auto 8px;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.ring{--p:0;--c:var(--ok);width:170px;height:170px;border-radius:50%;margin:4px auto 10px;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--bd) 0)}
+.ring div{width:138px;height:138px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.ring strong{font-size:2.5rem;line-height:1;color:var(--c)}
+.ring small{display:block;color:var(--mut);font-size:.8rem}
+.res{text-align:center}
+.verdict{font-size:1.25rem;font-weight:800}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pill{padding:4px 11px;border-radius:99px;background:var(--chip);border:1px solid var(--bd);font-size:.82rem;color:var(--mut)}
+.left{text-align:left}
+h3{margin:16px 0 6px;font-size:1rem}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.red li::marker{color:var(--bad)}.green li::marker{color:var(--ok)}
+.hist{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--bd);font-size:.92rem}
+.hist:first-of-type{border-top:0}
+.hp{font-weight:800}
+.disc{font-size:.8rem;color:var(--mut);text-align:center}
+[hidden]{display:none!important}
+.back{display:inline-block;margin:0 0 10px;color:var(--b);text-decoration:none;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile{display:block;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:24px 20px;box-shadow:0 10px 34px -18px var(--a);transition:.2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--b)}
+.tile b{display:block;font-size:2.6rem}
+.tile h2{margin:8px 0 4px;font-size:1.3rem}
+.tile p{margin:0;color:var(--mut);font-size:.92rem}
+.how{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.store{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px 15px;margin-bottom:10px}
+.store:hover{border-color:var(--a)}
+.store span{color:var(--mut);font-size:.85rem}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.dgrid{grid-template-columns:1fr}}
+.deal{position:relative;display:block;text-decoration:none;color:var(--tx);background:var(--chip);border:1px solid var(--bd);border-radius:16px;padding:14px;transition:.15s}
+.deal:hover{border-color:var(--a);transform:translateY(-2px)}
+.deal .pic{height:84px;border-radius:12px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 30%,transparent),color-mix(in srgb,var(--b) 30%,transparent));margin-bottom:10px}
+.deal h4{margin:0 0 6px;font-size:.95rem;line-height:1.3}
+.deal .pr{font-size:1.35rem;font-weight:800;color:var(--ok)}
+.deal s{color:var(--mut);font-size:.88rem;margin-left:6px}
+.deal .sh{color:var(--mut);font-size:.8rem;margin-top:4px}
+.badge{position:absolute;top:10px;right:10px;background:var(--bad);color:#fff;border-radius:99px;padding:2px 9px;font-size:.78rem;font-weight:800}
+.badge.top{background:var(--a)}
+.tbtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:50;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 20px -8px var(--a)}
+.tpanel{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.tsheet{background:var(--card);color:var(--tx);width:min(720px,100%);max-height:82%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+.tsw{display:flex;flex-direction:column;gap:6px;background:var(--chip);border:2px solid var(--bd);border-radius:14px;padding:8px;color:var(--tx);font:inherit;font-size:.78rem;cursor:pointer;text-align:left}
+.tsw i{display:block;height:34px;border-radius:9px}
+.tsw[aria-pressed="true"]{border-color:var(--b)}
+.tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
+.acc{border:1px solid var(--bd);border-radius:14px;background:var(--chip);margin-bottom:10px;padding:2px 14px}
+.acc summary{cursor:pointer;font-weight:700;padding:12px 0}
+.acc ul{padding-bottom:10px}
+.q{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--bd);cursor:pointer}
+.q:first-child{border-top:0}
+.q input{margin-top:4px;width:18px;height:18px;flex:none}
+.rbar{height:16px;border-radius:99px;background:var(--bd);overflow:hidden;margin:12px 0}
+.rbar div{height:100%;transition:width .6s}
+.cres{margin-top:12px;padding:12px;border-radius:12px;background:var(--chip);font-weight:700}
+@keyframes shine{to{background-position:200% center}}
+:root.vip h1{background:linear-gradient(90deg,#fff1a8,#ffd34d,#c98a0a,#fff1a8);background-size:200% auto;animation:shine 4s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+:root.vip .logo{filter:drop-shadow(0 0 12px #ffd34d)}
+:root.vip .logo::after{content:"👑"}
+:root.vip .btn:not(.ghost),:root.vip .chip[aria-pressed="true"],:root.vip .seg button[aria-pressed="true"],:root.vip .step i,:root.vip .badge{background:linear-gradient(135deg,#fff1a8,#ffd34d 45%,#c98a0a);color:#2a1c00}
+:root.vip .card,:root.vip .tile,:root.vip .store,:root.vip .deal,:root.vip .tbtn,:root.vip .acc{border-color:#8a6a1c;box-shadow:0 0 24px -10px #ffd34d}
+:root.vip body{background:radial-gradient(900px 420px at 50% -10%,rgba(255,211,77,.22),transparent),#0b0905}
+.vipbtn{background:linear-gradient(135deg,#fff1a8,#ffd34d 45%,#c98a0a)!important;color:#2a1c00!important;border:0!important;font-weight:800}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.card,.tile{animation:up .45s both}
+.tile:nth-child(2n){animation-delay:.05s}.tile:nth-child(3n){animation-delay:.1s}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--card);color:var(--tx);border:1px solid var(--a);border-radius:99px;padding:10px 18px;font-weight:700;z-index:80;transition:.3s;pointer-events:none;box-shadow:0 10px 30px -10px var(--a)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lbtn{right:128px;width:auto;max-width:44vw;padding:8px 10px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<div id="vHome"><div class="hero"><div class="logo">🕵️</div><h1>Echt oder Fake?</h1><p class="sub">Prüfe Artikel auf Echtheit und finde die besten Angebote.</p></div>
+<div class="card" id="prof"><div style="display:flex;align-items:center;gap:12px"><div id="pEmo" style="font-size:2.4rem">🐣</div><div style="flex:1"><div><b id="pName">Anfänger</b> <span class="hint" id="pXp"></span></div><div class="rbar" style="margin:6px 0"><div id="pBar" style="width:0;background:linear-gradient(90deg,var(--a),var(--b))"></div></div><div class="hint" id="pNext" style="margin:0"></div></div><div class="pill" id="pStreak">🔥 1</div></div><div class="how" id="pBadges" style="margin:12px 0 0"></div><p class="tip" id="dtip"></p></div>
+<div class="tiles"><a class="tile" href="#pruefen"><b>🔍</b><h2>Etwas prüfen</h2><p>Fotos hochladen, KI schätzt, wie wahrscheinlich es echt ist.</p></a><a class="tile" href="#angebote"><b>🏷️</b><h2>Beste Angebote finden</h2><p>Ein Produkt eingeben und direkt bei allen wichtigen Shops vergleichen.</p></a><a class="tile" href="#risiko"><b>🚦</b><h2>Risiko-Schnelltest</h2><p>Beantworte ein paar Fragen und sieh, wie riskant ein Angebot ist. Ganz ohne Foto.</p></a><a class="tile" href="#ratgeber"><b>📚</b><h2>Fake-Ratgeber</h2><p>So erkennst du Fälschungen bei Schuhen, Karten, Kleidung und Shops.</p></a><a class="tile" href="#rechner"><b>🧮</b><h2>Preis-Rechner</h2><p>Gesamtpreis mit Versand vergleichen und Rabatte auf Echtheit abklopfen.</p></a><a class="tile" href="#link"><b>🔗</b><h2>Link-Check</h2><p>Prüft, ob eine Shop-Adresse typische Fake-Muster hat.</p></a><a class="tile" href="#text"><b>💬</b><h2>Nachrichten-Check</h2><p>Chat, Anzeige oder E-Mail einfügen. Die KI sucht Betrugsmaschen.</p></a><a class="tile" href="#merk"><b>⭐</b><h2>Merkliste</h2><p>Angebote mit Preis und Link sammeln und die Summe sehen.</p></a><a class="tile" href="#frist"><b>📅</b><h2>Fristen-Rechner</h2><p>Widerruf und Gewährleistung ab Lieferdatum berechnen.</p></a><a class="tile" href="#hilfe"><b>🆘</b><h2>Betrug passiert?</h2><p>Schritt für Schritt: Was du jetzt sofort tun solltest.</p></a><a class="tile" href="#quiz"><b>🎯</b><h2>Fake-Quiz</h2><p>Teste dein Wissen, sammle XP und steige im Rang auf.</p></a></div>
+<div class="how"><span class="pill">👟 Sneaker</span><span class="pill">⚡ Pokémon-Karten</span><span class="pill">🧥 Kleidung</span><span class="pill">⌚ Uhren</span><span class="pill">🌐 Websites</span></div>
+<p class="disc">Tipp: Erst Angebote suchen, dann ein günstiges Angebot vor dem Kauf prüfen lassen.</p></div>
+
+<div id="vDeals" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">🏷️</div><h1>Beste Angebote finden</h1><p class="sub">Eine Suche, alle wichtigen Shops und Marktplätze.</p></div>
+<div class="card"><p class="step"><i>1</i>Was suchst du?</p><label class="l" for="dq">Produkt</label><input id="dq" type="text" placeholder="z. B. Nike Dunk Low Panda, Glurak ex, Sony WH-1000XM5">
+<div class="grid" style="margin-top:12px"><div><label class="l" for="dmax">Höchstpreis in € (optional)</label><input id="dmax" type="number" min="0" inputmode="decimal"></div><div><label class="l" for="dcond">Zustand</label><select id="dcond"><option>Egal</option><option>Neu</option><option>Gebraucht</option></select></div></div></div>
+<button class="btn" id="dgo" disabled>🔎 Angebote suchen</button>
+<div id="stores" style="margin-top:16px"></div>
+<div class="card" id="shop"><p class="step"><i>🛍️</i>Deal-Shop: Angebote vom 5. Dezember 2026</p><p class="hint" style="margin:0 0 12px">Momentaufnahme von Deal-Portalen, sortiert nach Ersparnis. Preise und Verfügbarkeit ändern sich schnell: prüfe sie vor dem Kauf beim Shop. Bei unbekannten Verkäufern oder Marken-Artikeln zu Spottpreisen lieber erst den Echtheits-Check nutzen.</p><div class="dgrid" id="shopGrid"></div></div>
+<div class="card" id="pcard" hidden><p class="step"><i>2</i>KI-Preischeck (ohne Live-Preise)</p><p class="hint" style="margin:0 0 10px">Gib den Preis ein, den du gefunden hast. Die KI schätzt aus ihrem Wissen, ob er realistisch oder verdächtig niedrig ist.</p><label class="l" for="doff">Gefundener Preis in €</label><input id="doff" type="number" min="0" inputmode="decimal"><button class="btn sm" id="pcGo" style="margin-top:12px">Preis einschätzen</button><p class="hint err" id="pcErr"></p><div id="pcOut"></div></div>
+<p class="disc">Ich lese keine Live-Preise aus. Die Buttons öffnen die Suche direkt beim jeweiligen Shop, dort siehst du aktuelle Preise.</p></div>
+
+<div id="vRisk" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">🚦</div><h1>Risiko-Schnelltest</h1><p class="sub">Hak an, was auf dein Angebot zutrifft.</p></div>
+<div class="card"><div id="rq"></div></div><button class="btn" id="rgo">Risiko auswerten</button><div id="rout" style="margin-top:16px"></div></div>
+
+<div id="vGuide" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">📚</div><h1>Fake-Ratgeber</h1><p class="sub">Hinweise zum Erkennen, keine Beweise: Einzelne Merkmale allein entscheiden nichts.</p></div>
+<div id="gd"></div></div>
+
+<div id="vCalc" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">🧮</div><h1>Preis-Rechner</h1><p class="sub">Zwei Rechner, die beim Sparen und Misstrauischsein helfen.</p></div>
+<div class="card"><p class="step"><i>1</i>Zwei Angebote vergleichen</p><div class="grid"><div><label class="l" for="pa">Angebot A: Preis €</label><input id="pa" type="text" inputmode="decimal"></div><div><label class="l" for="sa">Angebot A: Versand €</label><input id="sa" type="text" inputmode="decimal"></div><div><label class="l" for="pb">Angebot B: Preis €</label><input id="pb" type="text" inputmode="decimal"></div><div><label class="l" for="sb">Angebot B: Versand €</label><input id="sb" type="text" inputmode="decimal"></div></div><div class="cres" id="c1">Trag die Preise ein.</div></div>
+<div class="card"><p class="step"><i>2</i>Rabatt-Check</p><div class="grid"><div><label class="l" for="co">Normalpreis €</label><input id="co" type="text" inputmode="decimal"></div><div><label class="l" for="ca">Angebotspreis €</label><input id="ca" type="text" inputmode="decimal"></div></div><div class="cres" id="c2">Trag beide Preise ein.</div></div></div>
+
+<div id="vLink" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">🔗</div><h1>Link-Check</h1><p class="sub">Prüft nur das Muster der Adresse. Es wird nichts geöffnet oder geladen.</p></div>
+<div class="card"><label class="l" for="lurl">Web-Adresse</label><input id="lurl" type="text" placeholder="z. B. nike-outlet-sale.top/schuhe"></div><button class="btn" id="lgo">Adresse prüfen</button><div id="lout" style="margin-top:16px"></div></div>
+
+<div id="vMsg" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">💬</div><h1>Nachrichten-Check</h1><p class="sub">Füge einen Chat, eine Anzeige oder eine Mail ein. Die KI sucht Betrugsmaschen.</p></div>
+<div class="card"><label class="l" for="mtype">Was ist das?</label><select id="mtype"><option>Chat mit Verkäufer oder Käufer</option><option>Anzeige / Angebotstext</option><option>E-Mail oder SMS</option><option>Text von einer Shop-Seite</option></select><label class="l" for="mtxt" style="margin-top:12px">Text</label><textarea id="mtxt" style="min-height:150px" placeholder="Text hier einfügen. Entferne vorher Namen, Adressen und Kontodaten."></textarea></div>
+<button class="btn" id="mgo">Text prüfen</button><p class="hint err" id="merr"></p><div id="mout"></div></div>
+
+<div id="vWish" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">⭐</div><h1>Merkliste</h1><p class="sub">Gespeichert nur auf diesem Gerät.</p></div>
+<div class="card"><div class="grid"><div><label class="l" for="wn">Artikel</label><input id="wn" type="text"></div><div><label class="l" for="wp">Preis €</label><input id="wp" type="text" inputmode="decimal"></div><div><label class="l" for="wl">Link (optional)</label><input id="wl" type="text" placeholder="https://…"></div><div><label class="l" for="wt">Notiz (optional)</label><input id="wt" type="text"></div></div><button class="btn sm" id="wadd" style="margin-top:12px">Merken</button></div>
+<div id="wlist"></div><p class="hint" id="wtot"></p></div>
+
+<div id="vLaw" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">📅</div><h1>Fristen-Rechner</h1><p class="sub">Wann endet dein Widerruf, wann die Gewährleistung?</p></div>
+<div class="card"><label class="l" for="ldate">Datum, an dem die Ware ankam</label><input id="ldate" type="date"><div class="cres" id="lres">Wähle ein Datum.</div><p class="hint">Gilt in der Regel beim Online-Kauf von gewerblichen Händlern in Deutschland. Bei Privatverkäufen gibt es meist kein Widerrufsrecht. Das ist eine Orientierung und keine Rechtsberatung. Bei Streit hilft die Verbraucherzentrale.</p></div></div>
+
+<div id="vHelp" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">🆘</div><h1>Betrug passiert?</h1><p class="sub">Ruhig bleiben und in dieser Reihenfolge vorgehen.</p></div><div id="hd"></div></div>
+
+<div id="vQuiz" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">🎯</div><h1>Fake-Quiz</h1><p class="sub">Teste dein Wissen und sammle XP.</p></div><div id="qz"></div></div>
+
+<div id="vCheck" hidden><a class="back" href="#">← Start</a>
+<div class="hero"><div class="logo">🕵️</div><h1>Echt oder Fake?</h1><p class="sub">Foto hochladen – die KI sagt dir, wie echt dein Teil aussieht.</p></div>
+
+<div class="card"><p class="step"><i>1</i>Was prüfst du?</p>
+<div class="chips" id="chips"></div><p class="tip" id="tip"></p></div>
+
+<div class="card"><p class="step"><i>2</i>Fotos</p>
+<label class="drop" id="drop" for="file"><b>📷</b>Fotos auswählen, aufnehmen oder hierher ziehen<input id="file" type="file" accept="image/*" multiple></label>
+<div class="thumbs" id="thumbs"></div>
+<p class="hint" id="cnt">0 von 6 Fotos</p></div>
+
+<div class="card"><p class="step"><i>3</i>Details (optional, macht das Ergebnis genauer)</p>
+<div class="grid">
+<div><label class="l" for="brand">Marke / Modell / Karte</label><input id="brand" type="text" placeholder="z. B. Nike Dunk Low, Glurak 1st Edition"></div>
+<div><label class="l" for="price">Preis in €</label><input id="price" type="number" min="0" inputmode="decimal" placeholder="z. B. 45"></div>
+<div><label class="l" for="where">Wo gefunden?</label><select id="where"><option>Keine Angabe</option><option>eBay</option><option>Kleinanzeigen</option><option>Vinted</option><option>Amazon-Marketplace</option><option>Instagram / TikTok-Shop</option><option>Online-Shop (unbekannt)</option><option>Flohmarkt / Laden</option><option>Geschenk / Erbstück</option></select></div>
+<div><label class="l">Wie streng soll die KI sein?</label><div class="seg" id="strict"><button type="button" aria-pressed="false">Locker</button><button type="button" aria-pressed="true">Normal</button><button type="button" aria-pressed="false">Streng</button></div></div>
+</div>
+<label class="l" for="note" style="margin-top:12px">Was kommt dir komisch vor?</label>
+<textarea id="note" placeholder="z. B. Geruch, Preis zu günstig, Verkäufer neu, Schrift wirkt anders …"></textarea></div>
+
+<button class="btn" id="go" disabled>🔍 Jetzt prüfen</button>
+<div class="load" id="load"><div class="spin"></div><span class="hint">Die KI untersucht deine Fotos …</span></div>
+<p class="hint err" id="status"></p>
+<div id="out"></div>
+
+<div class="card" id="hcard" style="display:none"><p class="step" style="justify-content:space-between"><span>🕘 Letzte Prüfungen</span><button class="btn sm ghost" id="hclr">Löschen</button></p><div id="hist"></div></div>
+<p class="disc">Das ist eine KI-Einschätzung auf Basis von Fotos, kein Echtheitszertifikat. Kein Ergebnis kann zu 100 % sicher sein, und die KI kann sich irren. Bei teuren Käufen zusätzlich einen Profi-Dienst nutzen.</p>
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+<select class="tbtn lbtn" id="lang" data-notr aria-label="Language"></select>
+<button class="tbtn" id="tbtn" aria-haspopup="dialog">🎨 Design</button>
+<div class="tpanel" id="tpanel" hidden role="dialog" aria-label="Design wählen"><div class="tsheet"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px"><b>🎨 Design wählen – 40 Designs + VIP Gold</b><span><button class="btn sm vipbtn" id="tvip">👑 VIP Gold</button> <button class="btn sm ghost" id="tauto">Automatisch</button> <button class="btn sm ghost" id="tclose">Schließen</button></span></div><div class="tgrid" id="tgrid"></div></div></div>
+
+<script>
+(function(){
+var CATS=[
+['👟','Sneaker','Sohle, Innenseite, Zungen-Etikett, Größen-Label mit Code, Nähte an der Ferse, Schuhkarton-Label.'],
+['⚡','Pokémon-Karte','Vorder- und Rückseite, Holo im Licht gekippt, Set-Symbol, Kartennummer, Schriftart, Rand und Ecken.'],
+['🃏','Sammelkarte','Vorder- und Rückseite, Druckraster (Lupe), Kartenstärke, Foil-Muster, Set- und Nummernangaben.'],
+['🧥','Jacke','Innenetikett, Waschzettel, Reißverschluss-Logo, Nähte, Knöpfe, Logo-Stickerei in Nahaufnahme.'],
+['👕','T-Shirt','Halsetikett, Waschetikett, Druckqualität, Nähte am Saum, Logo in Nahaufnahme.'],
+['👜','Tasche','Seriennummer/Datecode, Prägung, Reißverschlüsse, Nähte, Innenfutter, Hardware-Gravur.'],
+['⌚','Uhr','Zifferblatt, Rückseite mit Gravur, Krone, Armband-Schließe, Seriennummer, Gehwerk-Foto wenn möglich.'],
+['🎧','Elektronik','Typenschild, Seriennummer, Verpackung, Ladegerät, Anschlüsse, Gehäuse-Spaltmaße, Software-Screenshot.'],
+['🧴','Parfüm / Kosmetik','Flasche, Batch-Code, Kartonrückseite, Folie, Sprühkopf, Schriftbild auf Etikett.'],
+['🌐','Website / Shop','Screenshots von Startseite, Impressum, Zahlungsseite, Adresszeile mit Domain, Bewertungen.'],
+['❓','Etwas anderes','Gesamtansicht plus Nahaufnahmen von Logos, Etiketten, Seriennummern und Verarbeitung.']];
+var cat=0,strict=1,imgs=[],MAX=6,KEY='eof-hist';
+var $=function(i){return document.getElementById(i)};
+var chips=$('chips'),tip=$('tip'),thumbs=$('thumbs'),go=$('go'),out=$('out'),st=$('status'),load=$('load');
+
+CATS.forEach(function(c,k){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c[0]+' '+c[1];
+  b.onclick=function(){cat=k;paint()};chips.appendChild(b)});
+function paint(){Array.prototype.forEach.call(chips.children,function(b,k){b.setAttribute('aria-pressed',k===cat)});tip.textContent='📸 Tipp: '+CATS[cat][2]}
+paint();
+Array.prototype.forEach.call($('strict').children,function(b,k){b.onclick=function(){strict=k;Array.prototype.forEach.call($('strict').children,function(x,j){x.setAttribute('aria-pressed',j===k)})}});
+
+function shrink(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();
+  i.onload=function(){var s=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  c.toBlob(function(b){URL.revokeObjectURL(u);b?res({blob:b,url:URL.createObjectURL(b)}):rej(new Error('Bild nicht verarbeitbar'))},'image/jpeg',.85)};
+  i.onerror=function(){rej(new Error('Bild nicht lesbar'))};i.src=u})}
+function thumbsRender(){thumbs.textContent='';imgs.forEach(function(x,k){var d=document.createElement('div');d.className='th';var im=document.createElement('img');im.src=x.url;im.alt='Foto '+(k+1);
+  var b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Entfernen');b.onclick=function(){URL.revokeObjectURL(x.url);imgs.splice(k,1);thumbsRender()};d.appendChild(im);d.appendChild(b);thumbs.appendChild(d)});
+  $('cnt').textContent=imgs.length+' von '+MAX+' Fotos';go.disabled=!imgs.length}
+async function add(list){var fs=Array.prototype.slice.call(list).filter(function(f){return /^image\//.test(f.type)}).slice(0,MAX-imgs.length);
+  if(Array.prototype.slice.call(list).some(function(f){return /^image\//.test(f.type)&&f.size>15*1024*1024}))st.textContent='Ein Foto ist größer als 15 MB. Bitte wähle kleinere Bilder.';
+  for(var f of fs){try{imgs.push(await shrink(f))}catch(e){st.textContent=e.message}}thumbsRender()}
+$('file').onchange=function(){add(this.files);this.value=''};
+var dr=$('drop');['dragover','dragenter'].forEach(function(e){dr.addEventListener(e,function(ev){ev.preventDefault();dr.classList.add('over')})});
+['dragleave','drop'].forEach(function(e){dr.addEventListener(e,function(ev){ev.preventDefault();dr.classList.remove('over');if(e==='drop'&&ev.dataTransfer)add(ev.dataTransfer.files)})});
+
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function sec(p,title,arr,cls){if(!arr||!arr.length)return;p.appendChild(mk('h3','',title));var u=mk('ul',cls||'');arr.forEach(function(t){u.appendChild(mk('li','',String(t)))});p.appendChild(u)}
+
+function getH(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function setH(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function histRender(){var a=getH(),h=$('hist');h.textContent='';$('hcard').style.display=a.length?'block':'none';
+  a.forEach(function(x){var r=mk('div','hist');var l=mk('span','',x.c+(x.b?' – '+x.b:'')+' · '+x.v);var p=mk('span','hp',x.p+' %');p.style.color=x.p>=75?'var(--ok)':x.p>=45?'var(--mid)':'var(--bad)';r.appendChild(l);r.appendChild(p);h.appendChild(r)})}
+$('hclr').onclick=function(){setH([]);histRender()};histRender();
+
+function color(p){return p>=75?'var(--ok)':p>=45?'var(--mid)':'var(--bad)'}
+function show(r,meta){out.textContent='';var p=Math.max(3,Math.min(97,Math.round(Number(r.echt_prozent)||50)));
+  var c=mk('div','card res');var ring=mk('div','ring');ring.style.setProperty('--c',color(p));var in_=mk('div');var s=mk('strong','','0 %');var sm=mk('small','','echt');in_.appendChild(s);in_.appendChild(sm);ring.appendChild(in_);c.appendChild(ring);
+  c.appendChild(mk('div','verdict',r.urteil||''));
+  var m=mk('div','meta');m.appendChild(mk('span','pill','Sicherheit: '+(r.sicherheit||'?')));m.appendChild(mk('span','pill',CATS[cat][1]));if(meta)m.appendChild(mk('span','pill',meta));c.appendChild(m);
+  var L=mk('div','left');if(r.zusammenfassung)L.appendChild(mk('p','',r.zusammenfassung));
+  sec(L,'🚩 Verdächtig',r.rote_flaggen,'red');sec(L,'✅ Spricht für echt',r.gruene_flaggen,'green');sec(L,'📸 Das fehlt noch für mehr Sicherheit',r.fehlende_infos);sec(L,'💡 Tipps',r.tipps);
+  c.appendChild(L);
+  var cp=mk('button','btn sm ghost','📋 Ergebnis kopieren');cp.style.marginTop='16px';
+  cp.onclick=function(){var t='Echt-oder-Fake-Check ('+CATS[cat][1]+'): '+p+' % echt – '+(r.urteil||'')+'. '+(r.zusammenfassung||'');
+    try{navigator.clipboard.writeText(t).then(function(){cp.textContent='✅ Kopiert'},function(){cp.textContent='Kopieren nicht möglich'})}catch(e){cp.textContent='Kopieren nicht möglich'}};
+  c.appendChild(cp);out.appendChild(c);
+  var t0=performance.now();(function tick(t){var k=Math.min(1,(t-t0)/900);var v=Math.round(p*k);ring.style.setProperty('--p',v);s.textContent=v+' %';if(k<1)requestAnimationFrame(tick)})(t0);
+  c.scrollIntoView({behavior:'smooth',block:'start'});return p}
+
+go.onclick=async function(){
+  var sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){st.textContent='Die KI-Funktion ist hier nicht verfügbar. Öffne die Seite direkt in Claude.';return}
+  go.disabled=true;st.textContent='';out.textContent='';load.classList.add('on');
+  var brand=$('brand').value.trim(),price=$('price').value.trim(),where=$('where').value,note=$('note').value.trim();
+  var S=['Sei wohlwollend, aber nenne klare Auffälligkeiten.','Sei ausgewogen.','Sei sehr kritisch: im Zweifel eher niedrigere Echtheitswerte, jede Auffälligkeit nennen.'][strict];
+  var prompt='Du bist Experte für Produktauthentifizierung (Sneaker, Kleidung, Taschen, Uhren, Elektronik, Parfüm, Sammelkarten wie Pokémon, Online-Shops). Kategorie: '+CATS[cat][1]+'. Marke/Modell: '+(brand||'unbekannt')+'. Preis: '+(price?price+' €':'unbekannt')+'. Fundort: '+where+'. Hinweise des Nutzers: '+(note||'keine')+'. '+S+
+  ' Bewerte nur, was auf den Fotos wirklich erkennbar ist, und berücksichtige auffällig niedrige Preise oder riskante Verkaufsplattformen als Zusatzindiz. Gehe so vor: 1) Prüfe Punkt für Punkt die bekannten Fälschungsmerkmale dieser Kategorie (Schriftart und Abstände, Logo-Form, Etiketten und Codes, Nähte und Materialien, Druck- und Farbqualität, Verpackung, bei Karten Holo, Raster und Rand, bei Websites Domain, Impressum, Zahlungsarten, Sprache). 2) Nenne nur Merkmale, die du auf den Fotos tatsächlich siehst, und beschreibe, wo. Behaupte nie etwas, das nicht sichtbar ist. 3) Ist ein Merkmal auf den Fotos nicht prüfbar, zähle es unter fehlende_infos auf und rechne es nicht als echt oder fake. 4) Sind die Fotos unscharf, zu wenige oder zu dunkel, setze sicherheit auf niedrig und bleibe mit echt_prozent zwischen 35 und 65. 5) Vergib nur hohe oder niedrige Werte (über 85 oder unter 15), wenn mehrere klare Merkmale übereinstimmen. 6) Vermeide 0 und 100, denn absolute Sicherheit ist anhand von Fotos nie möglich. 7) Prüfe zum Schluss, ob dein Prozentwert zu deinen genannten Merkmalen passt, und korrigiere ihn sonst. Antworte NUR mit JSON auf Deutsch: {"echt_prozent":Zahl 0-100,"urteil":"kurz, z. B. Wahrscheinlich echt / Unklar / Wahrscheinlich Fälschung","sicherheit":"niedrig|mittel|hoch","zusammenfassung":"2-3 Sätze","rote_flaggen":["..."],"gruene_flaggen":["..."],"fehlende_infos":["..."],"tipps":["..."]}';
+  try{var lim=await sample.limits();if(!lim||!lim.images)throw new Error('Bildanalyse ist hier nicht freigeschaltet.');
+    var r=await sample.json(prompt,{images:imgs.map(function(x){return x.blob}),modelTier:'complex',cache:false});
+    var p=show(r,price?price+' €':'');xp(20,'check');var a=getH();a.unshift({c:CATS[cat][1],b:brand.slice(0,40),p:p,v:String(r.urteil||'').slice(0,40)});setH(a.slice(0,8));histRender()
+  }catch(e){st.textContent=(e&&e.code==='not_granted')?'Ohne Erlaubnis kann die KI nicht arbeiten.':(e&&e.code==='rate_limited')?'Gerade zu viele Anfragen – bitte kurz warten.':('Das hat nicht geklappt: '+((e&&e.message)||'unbekannter Fehler'))}
+  load.classList.remove('on');go.disabled=!imgs.length};
+
+var DEALS=[
+ ['📺','Xiaomi TV F Pro 55 Zoll, 4K QLED',369.99,0,'Amazon (gefunden über preis-king.com)','https://preis-king.com/'],
+ ['🔊','Bose Smart Dolby Atmos Soundbar',263.96,317,'gefunden über mein-deal.com','https://www.mein-deal.com/'],
+ ['🍧','WMF Eismaschine, 300 ml',47,64,'gefunden über mein-deal.com','https://www.mein-deal.com/schnaeppchen/'],
+ ['👦','Qeridoo Sportrex 2 Limited Edition Fahrradanhänger',382.9,500,'gefunden über mein-deal.com','https://www.mein-deal.com/schnaeppchen/'],
+ ['🎒','PUMA Phase II Rucksack, 17 L',12.28,21,'gefunden über mein-deal.com','https://www.mein-deal.com/schnaeppchen/'],
+ ['🎮','Assassin’s Creed: Shadows (PS5), ab',23.27,34,'gefunden über mein-deal.com','https://www.mein-deal.com/']];
+function eur(n){return n.toLocaleString('de-DE',{style:'currency',currency:'EUR'})}
+DEALS.forEach(function(d){d.push(d[3]?Math.round((1-d[2]/d[3])*100):0)});
+DEALS.sort(function(a,b){return b[6]-a[6]});
+DEALS.forEach(function(d,k){var a=mk('a','deal');a.href=d[5];a.target='_blank';a.rel='noopener noreferrer';
+  a.appendChild(mk('div','pic',d[0]));if(d[6])a.appendChild(mk('span','badge'+(k===0?' top':''),(k===0?'Top · ':'')+'−'+d[6]+' %'));
+  a.appendChild(mk('h4','',d[1]));var p=mk('div','pr',eur(d[2]));if(d[3])p.appendChild(mk('s','',eur(d[3])));a.appendChild(p);a.appendChild(mk('div','sh',d[4]+' ↗'));$('shopGrid').appendChild(a)});
+
+var HUES=[['Violett-Cyan',265,190],['Ozean',210,180],['Sunset',20,340],['Wald',140,90],['Rosé',335,300],['Lava',5,35],['Gold',45,25],['Mint',160,190],['Eis',195,225],['Kirsche',350,10],['Lavendel',280,250],['Limette',85,130],['Nacht',235,270],['Korall',12,50],['Smaragd',150,175],['Magenta',310,330],['Himmel',200,220],['Bernstein',35,55],['Pflaume',300,270],['Schiefer',215,240]];
+var THEMES=[];HUES.forEach(function(h){var n=h[0],A=h[1],B=h[2],warm=A>=40&&A<=100;
+ THEMES.push({n:n,m:'Dunkel',d:1,v:{'--bg':'hsl('+A+',35%,7%)','--card':'hsl('+A+',30%,11%)','--tx':'hsl('+A+',40%,95%)','--mut':'hsl('+A+',15%,68%)','--bd':'hsl('+A+',25%,21%)','--chip':'hsl('+A+',28%,15%)','--a':'hsl('+A+',80%,'+(warm?44:60)+'%)','--b':'hsl('+B+',80%,'+(warm?42:52)+'%)','--ok':'#34d399','--mid':'#fbbf24','--bad':'#f87171'}});
+ THEMES.push({n:n,m:'Hell',d:0,v:{'--bg':'hsl('+A+',45%,96%)','--card':'hsl(0,0%,100%)','--tx':'hsl('+A+',35%,12%)','--mut':'hsl('+A+',12%,38%)','--bd':'hsl('+A+',30%,86%)','--chip':'hsl('+A+',40%,95%)','--a':'hsl('+A+',70%,40%)','--b':'hsl('+B+',75%,36%)','--ok':'#16a34a','--mid':'#d97706','--bad':'#dc2626'}})});
+THEMES.push({n:'VIP Gold',m:'👑 Exklusiv',d:1,vip:1,v:{'--bg':'#0b0905','--card':'#16120a','--tx':'#fff4d6','--mut':'#d1b878','--bd':'#5a4514','--chip':'#1f180b','--a':'#ffd34d','--b':'#e0a100','--ok':'#f5c542','--mid':'#e0a100','--bad':'#ff7a59'}});
+var TK='eof-theme',root=document.documentElement;
+function applyT(i){root.classList.toggle('vip',!!(THEMES[i]&&THEMES[i].vip));var keys=['--bg','--card','--tx','--mut','--bd','--chip','--a','--b','--ok','--mid','--bad'];
+ if(i==null||!THEMES[i]){keys.forEach(function(k){root.style.removeProperty(k)});root.style.removeProperty('color-scheme')}
+ else{keys.forEach(function(k){root.style.setProperty(k,THEMES[i].v[k])});root.style.setProperty('color-scheme',THEMES[i].d?'dark':'light')}
+ try{if(i==null)localStorage.removeItem(TK);else localStorage.setItem(TK,String(i))}catch(e){}
+ Array.prototype.forEach.call($('tgrid').children,function(b,k){b.setAttribute('aria-pressed',k===i)})}
+THEMES.forEach(function(t,i){var b=mk('button','tsw');b.type='button';var v=t.v;
+ var s=mk('i');s.style.background='linear-gradient(135deg,'+v['--bg']+' 0%,'+v['--bg']+' 34%,'+v['--a']+' 34%,'+v['--a']+'67%,'+v['--b']+' 67%,'+v['--b']+' 100%)';s.style.border='1px solid '+v['--bd'];
+ b.appendChild(s);b.appendChild(mk('span','',(i+1)+'. '+t.n+' · '+t.m));b.onclick=function(){applyT(i)};$('tgrid').appendChild(b)});
+$('tbtn').onclick=function(){$('tpanel').hidden=false};
+$('tclose').onclick=function(){$('tpanel').hidden=true};
+$('tauto').onclick=function(){applyT(null)};
+$('tvip').onclick=function(){applyT(THEMES.length-1)};
+$('tpanel').onclick=function(e){if(e.target===this)this.hidden=true};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('tpanel').hidden=true});
+(function(){var s=null;try{s=localStorage.getItem(TK)}catch(e){}applyT(s!==null&&s!==''&&THEMES[+s]?+s:null)})();
+
+var RQ=[['Der Preis liegt weit unter dem üblichen Marktpreis (über 30 % günstiger).',3],['Verkäufer ist neu oder hat kaum Bewertungen.',2],['Bezahlung nur per Überweisung, Krypto oder PayPal „Freunde & Familie“.',3],['Du wirst gedrängt: „nur heute“, „nur noch 1 Stück“.',2],['Es gibt nur Stockfotos, keine eigenen Fotos des Artikels.',2],['Der Verkäufer will außerhalb der Plattform schreiben (z. B. WhatsApp).',2],['Der Shop hat kein vollständiges Impressum oder keine echte Adresse.',3],['Die Seite hat auffällig viele Rechtschreib- oder Übersetzungsfehler.',1],['Es gibt kein klares Widerrufs- oder Rückgaberecht.',2],['Markenartikel ohne Kaufbeleg, Rechnung oder Originalverpackung.',2],['Die Web-Adresse wirkt komisch (Tippfehler, viele Bindestriche, Endung wie .top oder .shop).',2]];
+RQ.forEach(function(q,i){var l=mk('label','q');var c=document.createElement('input');c.type='checkbox';c.id='rq'+i;l.appendChild(c);l.appendChild(mk('span','',q[0]));$('rq').appendChild(l)});
+$('rgo').onclick=function(){var s=0,m=0,o=$('rout');o.textContent='';RQ.forEach(function(q,i){m+=q[1];if($('rq'+i).checked)s+=q[1]});
+ var lv=s>=9?['Hohes Risiko','var(--bad)','Finger weg oder nur mit sicherer Zahlung und Käuferschutz. Lass das Angebot zusätzlich im Echtheits-Check prüfen.']:s>=4?['Mittleres Risiko','var(--mid)','Sei vorsichtig: Frag nach weiteren Fotos und Belegen, zahle nur mit Käuferschutz und prüfe den Artikel im Echtheits-Check.']:['Eher niedriges Risiko','var(--ok)','Keine großen Warnzeichen, aber Fälschungen sehen oft gut aus. Bei teuren Artikeln trotzdem prüfen.'];
+ var c=mk('div','card res');c.appendChild(mk('div','verdict',lv[0]));var b=mk('div','rbar');var f=mk('div');f.style.width=Math.round(s/m*100)+'%';f.style.background=lv[1];b.appendChild(f);c.appendChild(b);c.appendChild(mk('p','',s+' von '+m+' Warnpunkten. '+lv[2]));
+ var a=mk('a','btn sm','🔍 Zum Echtheits-Check');a.href='#pruefen';a.style.textDecoration='none';a.style.display='inline-block';c.appendChild(a);o.appendChild(c);xp(10,'risk');c.scrollIntoView({behavior:'smooth',block:'start'})};
+
+var GD=[['👟','Sneaker',['Vergleiche Schuhkarton-Label, Innenetikett und Größencode mit Fotos eines sicher echten Paars.','Achte auf gleichmäßige Nähte, saubere Klebekanten und Logo-Form.','Starker Klebergeruch oder billig wirkende Materialien sind ein Warnzeichen.','Unter 50 % des Marktpreises ist selten echt, vor allem bei gefragten Modellen.']],
+['⚡','Pokémon- und Sammelkarten',['Vergleiche Schriftart, Set-Symbol und Kartennummer mit einer sicher echten Karte.','Prüfe Rückseite, Farbton und Ecken. Zu helle oder unscharfe Drucke sind verdächtig.','Holo-Effekt im Licht kippen: Echte Muster wirken gleichmäßig und tief.','Bei teuren Karten lohnt eine Prüfung durch einen Bewertungsdienst.']],
+['🧥','Kleidung',['Waschetikett und Halsetikett: Schrift, Abstand und Land der Herstellung kontrollieren.','Logo-Stickerei in der Nahaufnahme ansehen: Fäden, Kanten, Proportionen.','Reißverschlüsse und Knöpfe tragen bei Markenware oft eine Prägung.','Sehr billig plus nur Stockfotos ist eine typische Kombination bei Fälschungen.']],
+['🌐','Online-Shops',['Impressum mit echter Adresse und Kontakt vorhanden? Name im Internet suchen.','Bewertungen auf unabhängigen Seiten lesen, nicht nur im Shop selbst.','Misstrauisch werden bei Vorkasse als einziger Zahlungsart.','Die Verbraucherzentrale bietet einen Fakeshop-Finder, mit dem du Shops prüfen kannst.']],
+['💳','Sicher bezahlen',['Nutze Zahlungswege mit Käuferschutz, zum Beispiel PayPal „Waren und Dienstleistungen“ oder Kreditkarte.','Zahle nie per „Freunde & Familie“, Überweisung an Unbekannte oder Krypto.','Hebe Chatverläufe, Anzeige und Belege auf.','Bei Verdacht: Zahlung sofort melden und Anzeige erwägen.']]];
+GD.forEach(function(g,k){var d=mk('details','acc');if(k===0)d.open=true;d.appendChild(mk('summary','',g[0]+' '+g[1]));d.appendChild(li(g[2]));$('gd').appendChild(d)});
+function li(a){var u=mk('ul');a.forEach(function(t){u.appendChild(mk('li','',t))});return u}
+
+function nm(id){return parseFloat(String($(id).value).replace(',','.'))||0}
+function calc(){var A=nm('pa')+nm('sa'),B=nm('pb')+nm('sb'),c1=$('c1');
+ if(!nm('pa')||!nm('pb'))c1.textContent='Trag die Preise ein.';else if(A===B)c1.textContent='Beide kosten zusammen '+eur(A)+'.';else c1.textContent='Angebot '+(A<B?'A':'B')+' ist günstiger: '+eur(Math.min(A,B))+' statt '+eur(Math.max(A,B))+' (Ersparnis '+eur(Math.abs(A-B))+', jeweils mit Versand).';
+ var o=nm('co'),a=nm('ca'),c2=$('c2');
+ if(!o||!a)c2.textContent='Trag beide Preise ein.';else{var p=Math.round((1-a/o)*100);c2.textContent=(p>0?'Du sparst '+p+' % ('+eur(o-a)+').':'Der Angebotspreis liegt nicht unter dem Normalpreis.')+(p>=60?' Achtung: So hohe Rabatte auf Markenware sind ungewöhnlich. Prüfe Verkäufer und Echtheit besonders gründlich.':'')}}
+['pa','sa','pb','sb','co','ca'].forEach(function(i){$(i).oninput=calc});
+
+var BR=['nike','adidas','apple','amazon','ebay','paypal','zalando','dhl','pokemon','lego','samsung','puma','gucci','rolex','otto','ikea'],BT=['top','shop','xyz','icu','vip','click','buzz','site','online','store','cfd','sbs','cyou','rest'];
+function lcheck(){var raw=$('lurl').value.trim(),o=$('lout');o.textContent='';if(!raw)return;var u;
+ try{u=new URL(raw.indexOf('://')>-1?raw:'https://'+raw)}catch(e){o.appendChild(mk('p','hint err','Das ist keine gültige Adresse.'));return}
+ var h=u.hostname.toLowerCase(),f=[],s=0,add=function(p,t){s+=p;f.push(t)},parts=h.split('.');
+ if(u.protocol!=='https:')add(2,'Keine verschlüsselte Verbindung (kein https).');
+ if(parts.length===4&&parts.every(function(x){return x!==''&&!isNaN(x)}))add(3,'Statt eines Namens steht eine IP-Adresse.');
+ if(h.indexOf('xn--')>-1)add(3,'Die Adresse nutzt eine Sonderzeichen-Kodierung, die Lookalike-Adressen verstecken kann.');
+ if(raw.indexOf('@')>-1)add(2,'Ein @ in der Adresse kann das echte Ziel verschleiern.');
+ var hy=h.split('-').length-1;if(hy>=3)add(2,'Sehr viele Bindestriche im Namen.');else if(hy===2)add(1,'Mehrere Bindestriche im Namen.');
+ var tld=parts[parts.length-1];if(BT.indexOf(tld)>-1)add(2,'Die Endung .'+tld+' wird auffällig oft bei Fake-Shops genutzt.');
+ var br=BR.filter(function(b){return h.indexOf(b)>-1&&!(h===b+'.com'||h===b+'.de'||h.slice(-(b.length+5))==='.'+b+'.com'||h.slice(-(b.length+4))==='.'+b+'.de')})[0];
+ if(br)add(3,'Der Markenname „'+br+'“ steckt in einer fremden Adresse.');
+ var sw=['sale','outlet','discount','cheap','official','offiziell','billig','clearance'].filter(function(w){return h.indexOf(w)>-1})[0];if(sw)add(2,'Verkaufswort „'+sw+'“ im Namen.');
+ var dg=h.split('').filter(function(c){return c>='0'&&c<='9'}).length;if(dg>=4)add(1,'Viele Ziffern im Namen.');if(h.length>30)add(1,'Ungewöhnlich lange Adresse.');
+ var lv=s>=6?['Auffällig, hohes Risiko','var(--bad)']:s>=3?['Einige Warnzeichen','var(--mid)']:['Adresse wirkt unauffällig','var(--ok)'];
+ var c=mk('div','card');c.appendChild(mk('div','verdict',lv[0])).style.color=lv[1];c.appendChild(mk('p','hint','Geprüft: '+h));
+ if(f.length)sec(c,'🚩 Auffälligkeiten',f,'red');else c.appendChild(mk('p','','Keine typischen Muster gefunden. Das heißt nicht, dass die Seite sicher ist: Prüfe trotzdem Impressum, Bewertungen und Zahlungsarten.'));
+ c.appendChild(mk('p','hint','Das ist ein Muster-Check der Adresse, kein Beweis.'));o.appendChild(c);xp(5,'link')}
+$('lgo').onclick=lcheck;$('lurl').onkeydown=function(e){if(e.key==='Enter')lcheck()};
+
+$('mgo').onclick=async function(){var t=$('mtxt').value.trim(),e=$('merr'),o=$('mout'),b=$('mgo');e.textContent='';o.textContent='';
+ if(t.length<15){e.textContent='Bitte füge einen längeren Text ein.';return}
+ var sm=null;try{sm=await claude.use('sample')}catch(x){}
+ if(!sm){e.textContent='Die KI-Funktion ist hier nicht verfügbar. Öffne die Seite direkt in Claude.';return}
+ b.disabled=true;b.textContent='Die KI liest mit …';
+ var p='Du bist Experte für Online-Betrug und Fake-Shops im deutschsprachigen Raum. Art des Textes: '+$('mtype').value+'. Analysiere den folgenden Text auf Betrugsmaschen (Druck, Vorkasse, Phishing, Fake-Zahlungslinks, Wechsel auf andere Kanäle, Spottpreise, Sprachmuster). Stütze dich nur auf den Text, erfinde nichts und sage, wenn der Text nicht reicht. Antworte NUR mit JSON auf Deutsch: {"risiko":"niedrig|mittel|hoch","score":Zahl 0-100,"zusammenfassung":"2 Sätze","warnzeichen":["..."],"was_tun":["..."],"antwortvorschlag":"kurze sichere Antwort an die Gegenseite oder leer"}\n\nTEXT:\n'+t.slice(0,6000);
+ try{var r=await sm.json(p,{modelTier:'default',cache:false}),sc=Math.max(0,Math.min(100,Math.round(Number(r.score)||0))),col=r.risiko==='hoch'?'var(--bad)':r.risiko==='mittel'?'var(--mid)':'var(--ok)';
+  var c=mk('div','card');c.appendChild(mk('div','verdict','Risiko: '+(r.risiko||'unklar'))).style.color=col;var bar=mk('div','rbar'),f=mk('div');f.style.width=sc+'%';f.style.background=col;bar.appendChild(f);c.appendChild(bar);if(r.zusammenfassung)c.appendChild(mk('p','',r.zusammenfassung));
+  sec(c,'🚩 Warnzeichen',r.warnzeichen,'red');sec(c,'✅ Das solltest du tun',r.was_tun,'green');if(r.antwortvorschlag){c.appendChild(mk('h3','','✉️ Antwortvorschlag'));c.appendChild(mk('div','tip',r.antwortvorschlag))}
+  c.appendChild(mk('p','hint','KI-Einschätzung, kein Beweis. Gib niemals Passwörter, TANs oder Kartendaten weiter.'));o.appendChild(c);xp(10,'msg')}
+ catch(x){e.textContent=(x&&x.code==='not_granted')?'Ohne Erlaubnis kann die KI nicht arbeiten.':(x&&x.code==='rate_limited')?'Gerade zu viele Anfragen, bitte kurz warten.':('Das hat nicht geklappt: '+((x&&x.message)||'unbekannter Fehler'))}
+ b.disabled=false;b.textContent='Text prüfen'};
+
+var WK='eof-wish';function wget(){try{return JSON.parse(localStorage.getItem(WK)||'[]')}catch(e){return[]}}function wset(a){try{localStorage.setItem(WK,JSON.stringify(a))}catch(e){}}
+function wrender(){var a=wget(),b=$('wlist'),tot=0;b.textContent='';if(!a.length)b.appendChild(mk('p','hint','Noch nichts gemerkt.'));
+ a.forEach(function(x,i){tot+=x.p||0;var r=mk('div','store'),l=mk('div'),s=mk('b','',x.n);l.appendChild(s);if(x.p)l.appendChild(mk('span','',' · '+eur(x.p)));if(x.t)l.appendChild(mk('div','hint',x.t));r.appendChild(l);
+  var bx=mk('div');if(x.l&&(x.l.indexOf('https://')===0||x.l.indexOf('http://')===0)){var k=mk('a','','Öffnen ↗');k.href=x.l;k.target='_blank';k.rel='noopener noreferrer';k.style.marginRight='12px';k.style.color='var(--b)';bx.appendChild(k)}
+  var d=mk('button','btn sm ghost','🗑️');d.setAttribute('aria-label','Löschen');d.onclick=function(){var z=wget();z.splice(i,1);wset(z);wrender()};bx.appendChild(d);r.appendChild(bx);b.appendChild(r)});
+ $('wtot').textContent=a.length?a.length+' Artikel · Summe '+eur(tot):''}
+$('wadd').onclick=function(){var n=$('wn').value.trim();if(!n)return;xp(3,'wish');var a=wget();a.unshift({n:n.slice(0,80),p:nm('wp'),l:$('wl').value.trim().slice(0,300),t:$('wt').value.trim().slice(0,120)});wset(a.slice(0,50));['wn','wp','wl','wt'].forEach(function(i){$(i).value=''});wrender()};wrender();
+
+$('ldate').oninput=function(){var v=this.value,r=$('lres');if(!v){r.textContent='Wähle ein Datum.';return}
+ var d=new Date(v+'T12:00:00'),fd=function(x){return x.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})},w=new Date(d),g=new Date(d),bl=new Date(d);
+ w.setDate(w.getDate()+14);g.setFullYear(g.getFullYear()+2);bl.setFullYear(bl.getFullYear()+1);
+ r.textContent='Widerruf (14 Tage) bis: '+fd(w)+'. Gewährleistung (2 Jahre bei Neuware) bis: '+fd(g)+'. In den ersten 12 Monaten (bis '+fd(bl)+') wird vermutet, dass ein Mangel schon bei Lieferung da war.'};
+
+var HD=[['1️⃣','Sofort Zahlung stoppen',['Banküberweisung: Ruf deine Bank an und frage nach einem Rückruf der Zahlung.','Kreditkarte oder PayPal: Melde den Fall so schnell wie möglich, denn für Käuferschutz und Rückbuchung gelten Fristen.','Zahle nichts mehr nach, auch nicht für „Gebühren“ oder „Freischaltung“.']],
+['2️⃣','Beweise sichern',['Mache Screenshots von Anzeige, Chat, Profil des Verkäufers, Bestätigung und Zahlungsbeleg.','Lösche nichts und schreibe dem Verkäufer nicht mehr.']],
+['3️⃣','Daten schützen',['Hast du Zugangsdaten, TANs oder Kartendaten eingegeben, ändere sofort die Passwörter und sperre die Karte über den Sperr-Notruf 116 116.','Prüfe deine Kontoauszüge in den nächsten Wochen genau.']],
+['4️⃣','Melden und anzeigen',['Erstatte Anzeige bei der Polizei, zum Beispiel über die Online-Wache deines Bundeslandes.','Melde Anzeige und Profil bei der Plattform (eBay, Kleinanzeigen, Vinted, Instagram).','Die Verbraucherzentrale berät bei Fake-Shops und hilft bei der Einordnung.']],
+['5️⃣','Vorsicht vor Folgebetrug',['Wer dir anbietet, dein Geld gegen Gebühr zurückzuholen, will oft nur noch mehr Geld.','Gib niemandem Fernzugriff auf dein Gerät.']]];
+HD.forEach(function(g,k){var d=mk('details','acc');if(k===0)d.open=true;d.appendChild(mk('summary','',g[0]+' '+g[1]));d.appendChild(li(g[2]));$('hd').appendChild(d)});
+
+var XK='eof-xp',MEM=null,RANKS=[[0,'🐣','Anfänger'],[50,'🔎','Spürnase'],[150,'🕵️','Detektiv'],[350,'🛡️','Experte'],[700,'🏆','Meisterdetektiv'],[1200,'👑','Legende']],tmr;
+function xget(){if(!MEM){try{MEM=JSON.parse(localStorage.getItem(XK)||'{}')}catch(e){MEM={}}}if(!MEM.s)MEM.s={};return MEM}
+function xset(){try{localStorage.setItem(XK,JSON.stringify(MEM))}catch(e){}}
+function rk(x){var r=0;RANKS.forEach(function(a,i){if(x>=a[0])r=i});return r}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){e.classList.remove('on')},2200)}
+function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var g=c.getContext('2d'),P=[],cl=['#ffd34d','#f472b6','#22d3ee','#a78bfa','#34d399','#fb7185'];for(var i=0;i<140;i++)P.push({x:c.width/2,y:c.height*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:4+Math.random()*6,c:cl[i%6],r:Math.random()*6});var t0=performance.now();(function f(t){g.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()});if(t-t0<2600)requestAnimationFrame(f);else c.remove()})(t0)}
+function xp(n,k){var o=xget(),b=rk(o.x||0);o.x=(o.x||0)+n;o.s[k]=(o.s[k]||0)+1;xset();prof();var a=rk(o.x);if(a>b){toast('🎉 Neuer Rang: '+RANKS[a][1]+' '+RANKS[a][2]);confetti()}else toast('+'+n+' XP')}
+function prof(){var o=xget(),x=o.x||0,r=rk(x),cu=RANKS[r],nx=RANKS[r+1],s=o.s;$('pEmo').textContent=cu[1];$('pName').textContent=cu[2];$('pXp').textContent=x+' XP';
+ $('pBar').style.width=nx?Math.round((x-cu[0])/(nx[0]-cu[0])*100)+'%':'100%';$('pNext').textContent=nx?'Noch '+(nx[0]-x)+' XP bis '+nx[1]+' '+nx[2]:'Höchster Rang erreicht!';$('pStreak').textContent='🔥 '+(o.k||1)+(o.k===1||!o.k?' Tag':' Tage');
+ var B=[['🥇','Erster Check',s.check>=1],['🔗','Link-Jäger',s.link>=5],['🧠','Quiz-Profi',s.qp>=1],['🔥','3 Tage in Folge',(o.k||1)>=3],['⭐','Sammler',s.wish>=5],['💬','Betrugs-Leser',s.msg>=3]],b=$('pBadges');b.textContent='';
+ B.forEach(function(z){var p=mk('span','pill',z[0]+' '+z[1]);if(!z[2])p.style.opacity='.4';b.appendChild(p)})}
+(function(){var o=xget(),t=new Date(),y=new Date(t),ds=function(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};y.setDate(y.getDate()-1);if(o.d!==ds(t)){o.k=o.d===ds(y)?(o.k||0)+1:1;o.d=ds(t);o.x=(o.x||0)+5;xset()}prof()})();
+var TP=['Echte Verkäufer schicken dir gern weitere Fotos. Wer ausweicht, hat oft einen Grund.','Zahle online nie per „Freunde & Familie“: Dort gibt es keinen Käuferschutz.','Ein Preis weit unter dem Marktwert ist das häufigste Warnzeichen.','Schau bei Shops zuerst ins Impressum und suche den Namen im Internet.','Gute Fälschungen erkennt man oft nur an Details: Etikett, Nähte, Schriftart.','Lass dich nie drängen: „Nur heute“ ist eine klassische Masche.','Prüfe die Web-Adresse genau: Ein einziger Buchstabe kann den Unterschied machen.','Bei teuren Sachen lohnt sich ein Profi-Check, auch wenn er etwas kostet.'];
+$('dtip').textContent='💡 Tipp des Tages: '+TP[Math.floor(Date.now()/864e5)%TP.length];
+var QZ=[['Was ist ein typisches Warnzeichen bei Fake-Shops?',['Vorkasse als einzige Zahlungsart','Vollständiges Impressum','Mehrere Zahlungsarten','Echte Kundenbewertungen auf Drittseiten'],0,'Wer nur Vorkasse akzeptiert, lässt dir bei Problemen kaum eine Möglichkeit, dein Geld zurückzuholen.'],
+['Was ist bei privaten Kleinanzeigen meist am sichersten?',['Überweisung im Voraus','PayPal „Freunde & Familie“','Persönliche Übergabe, Artikel prüfen, dann bar zahlen','Gutscheincodes schicken'],2,'So siehst du den Artikel vor der Zahlung und es gibt keine Anzahlung, die verloren gehen kann.'],
+['Ein Markenschuh kostet 70 % weniger als üblich. Was ist am wahrscheinlichsten?',['Ein normaler Rabatt','Eine Fälschung oder ein Betrug','Ein Fehler der Plattform','Ein Glücksfall'],1,'So hohe Abschläge bei gefragten Marken sind selten echt. Prüfe Verkäufer und Artikel besonders gründlich.'],
+['Wie lang ist die übliche Widerrufsfrist beim Online-Kauf bei einem gewerblichen Händler?',['3 Tage','14 Tage','30 Tage','6 Monate'],1,'Es sind in der Regel 14 Tage, meist ab Erhalt der Ware. Bei Privatverkäufen gilt das meist nicht.'],
+['Was verrät eine Adresse wie nike-outlet-sale.top?',['Ein offizieller Nike-Shop','Typische Muster von Fake-Shops','Einen besonders sicheren Shop','Nichts, Adressen sind egal'],1,'Markenname plus „outlet“, „sale“ und eine auffällige Endung sind häufige Fake-Shop-Muster.'],
+['Der Verkäufer drängt dich, zu WhatsApp zu wechseln. Was tust du?',['Sofort wechseln','Auf der Plattform bleiben','Ihm dein Konto schicken','Zahlungslink anklicken'],1,'Auf der Plattform bleibt der Chat nachvollziehbar, und Schutzfunktionen greifen eher.'],
+['Wie lange gilt die gesetzliche Gewährleistung bei neuer Ware vom Händler?',['6 Monate','1 Jahr','2 Jahre','10 Jahre'],2,'In der Regel 2 Jahre. In den ersten 12 Monaten wird vermutet, dass ein Mangel schon bei Lieferung da war.'],
+['Warum ist ein Foto allein kein Beweis für Echtheit?',['Fotos sind immer manipuliert','Gute Fälschungen sehen auf Fotos oft identisch aus','Echte Artikel kann man nicht fotografieren','Das stimmt nicht, Fotos reichen immer'],1,'Material, Gewicht und Details sieht man auf Bildern oft nicht. Deshalb ist jede Foto-Prüfung nur eine Einschätzung.']];
+var qs={i:0,s:0};
+function qshow(){var b=$('qz');b.textContent='';
+ if(qs.i>=QZ.length){var x=qs.s*5,c=mk('div','card res');c.appendChild(mk('div','verdict',qs.s+' von '+QZ.length+' richtig'));c.appendChild(mk('p','',qs.s>=QZ.length-1?'Stark! Du erkennst die Maschen.':qs.s>=5?'Gut gemacht, da geht noch mehr.':'Schau in den Fake-Ratgeber und versuch es nochmal.'));c.appendChild(mk('p','hint','+'+x+' XP'));
+  var a=mk('button','btn sm','🔁 Nochmal');a.onclick=function(){qs={i:0,s:0};qshow()};c.appendChild(a);b.appendChild(c);var perfect=qs.s>=QZ.length-1;xp(x,'quiz');if(perfect){var o=xget();o.s.qp=(o.s.qp||0)+1;xset();prof();confetti()}return}
+ var q=QZ[qs.i],c=mk('div','card'),fb=mk('div'),done=false;c.appendChild(mk('p','hint','Frage '+(qs.i+1)+' von '+QZ.length));c.appendChild(mk('h3','',q[0])).style.marginTop='0';
+ q[1].forEach(function(t,k){var o=mk('button','btn ghost',t);o.style.marginTop='8px';o.style.textAlign='left';o.onclick=function(){if(done)return;done=true;var ok=k===q[2];if(ok)qs.s++;o.style.borderColor=ok?'var(--ok)':'var(--bad)';
+  Array.prototype.forEach.call(c.querySelectorAll('button'),function(z,j){if(j===q[2])z.style.borderColor='var(--ok)'});
+  fb.appendChild(mk('p','tip',(ok?'✅ Richtig. ':'❌ Leider nicht. ')+q[3]));var n=mk('button','btn sm',qs.i+1<QZ.length?'Weiter →':'Ergebnis');n.onclick=function(){qs.i++;qshow()};fb.appendChild(n)};c.appendChild(o)});
+ c.appendChild(fb);b.appendChild(c)}
+qshow();
+
+var LG=[['de','Deutsch','German'],['en','English','English'],['es','Español','Spanish'],['fr','Français','French'],['it','Italiano','Italian'],['pt','Português','Portuguese'],['tr','Türkçe','Turkish'],['pl','Polski','Polish'],['nl','Nederlands','Dutch'],['ru','Русский','Russian'],['ar','العربية','Arabic'],['hi','हिन्दी','Hindi'],['ja','日本語','Japanese'],['zh','中文','Chinese (Simplified)']];
+var LK='eof-tr-',cur='de',TR={},seen=new WeakMap(),pend=new Set(),busyT=false,failed=false,tt;
+function hasL(s){for(var i=0;i<s.length;i++){var c=s.charAt(i);if(c.toLowerCase()!==c.toUpperCase())return true}return false}
+function tsave(){try{localStorage.setItem(LK+cur,JSON.stringify(TR))}catch(e){}}
+function dotnode(n){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||(p.closest&&p.closest('[data-notr]')))return;
+ var r=seen.get(n),v=n.nodeValue,o=(r&&v===r.t)?r.o:v;
+ if(cur==='de'){if(r&&v===r.t)n.nodeValue=r.o;seen.delete(n);return}
+ if(!o.trim()||!hasL(o))return;
+ var k=o.trim(),t=TR[k];if(!t){if(!failed)pend.add(k);seen.set(n,{o:o,t:o});return}
+ var i=o.indexOf(k),nv=o.slice(0,i)+t+o.slice(i+k.length);seen.set(n,{o:o,t:nv});if(v!==nv)n.nodeValue=nv}
+function walk(rt){var w=document.createTreeWalker(rt,4,null),a=[],n;while((n=w.nextNode()))a.push(n);a.forEach(dotnode)}
+function attrs(){Array.prototype.forEach.call(document.querySelectorAll('[placeholder]'),function(e){if(!e.dataset.po)e.dataset.po=e.getAttribute('placeholder');var k=e.dataset.po;if(cur==='de')e.setAttribute('placeholder',k);else if(TR[k])e.setAttribute('placeholder',TR[k]);else if(!failed)pend.add(k)})}
+function allT(){walk(document.body);attrs()}
+async function flush(){if(busyT||failed||!pend.size||cur==='de')return;busyT=true;$('lang').disabled=true;
+ var sm=null;try{sm=await claude.use('sample')}catch(e){}
+ var ln=LG.filter(function(x){return x[0]===cur})[0][2],ok=!!sm;
+ if(sm){var arr=Array.from(pend);pend.clear();
+  for(var i=0;i<arr.length&&ok;i+=80){var ch=arr.slice(i,i+80);
+   try{var r=await sm.json('Translate these UI texts of a consumer-protection app from German into '+ln+'. Keep emojis, numbers and brand names (Nike, Pokémon, PayPal, eBay, Vinted). Keep the tone short and natural. Return ONLY JSON {"t":[...]} with exactly '+ch.length+' strings in the same order.\n\n'+JSON.stringify(ch),{modelTier:'default',cache:false});
+    if(r&&r.t&&r.t.length===ch.length)ch.forEach(function(s,k){TR[s]=String(r.t[k])});else ok=false}catch(e){ok=false}}}
+ busyT=false;$('lang').disabled=false;
+ if(!ok){failed=true;cur='de';allT();$('lang').value='de';root.lang='de';root.dir='ltr';try{localStorage.setItem('eof-lang','de')}catch(e){}toast('Übersetzung gerade nicht möglich.');return}
+ tsave();allT();if(pend.size)flush()}
+function setLang(c){cur=c;failed=false;try{localStorage.setItem('eof-lang',c)}catch(e){}root.lang=c;root.dir=c==='ar'?'rtl':'ltr';TR={};if(c!=='de'){try{TR=JSON.parse(localStorage.getItem(LK+c)||'{}')}catch(e){TR={}}}$('lang').value=c;allT();flush()}
+new MutationObserver(function(ms){if(cur==='de')return;ms.forEach(function(m){if(m.type==='characterData')dotnode(m.target);else m.addedNodes.forEach(function(x){if(x.nodeType===3)dotnode(x);else if(x.nodeType===1)walk(x)})});clearTimeout(tt);tt=setTimeout(function(){attrs();flush()},300)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+var sel=$('lang');LG.forEach(function(x){var o=mk('option','','🌍 '+x[1]);o.value=x[0];sel.appendChild(o)});sel.onchange=function(){setLang(sel.value)};
+(function(){var sv=null;try{sv=localStorage.getItem('eof-lang')}catch(e){}
+ if(sv&&sv!=='de'&&LG.some(function(x){return x[0]===sv}))setLang(sv);else if(!sv&&navigator.language&&navigator.language.slice(0,2)!=='de')toast('🌍 Tap the language button at the top to change the language.')})();
+
+function route(){var h=location.hash.replace('#','');var H={pruefen:'Check',angebote:'Deals',risiko:'Risk',ratgeber:'Guide',rechner:'Calc',link:'Link',text:'Msg',merk:'Wish',frist:'Law',hilfe:'Help',quiz:'Quiz'};['Home','Deals','Check','Risk','Guide','Calc','Link','Msg','Wish','Law','Help','Quiz'].forEach(function(n){$('v'+n).hidden=true});$('v'+(H[h]||'Home')).hidden=false;window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+
+var dq=$('dq'),dgo=$('dgo');dq.oninput=function(){dgo.disabled=!dq.value.trim()};
+dq.onkeydown=function(e){if(e.key==='Enter'&&!dgo.disabled)dgo.click()};
+dgo.onclick=function(){
+  var t=dq.value.trim(),q=encodeURIComponent(t),mx=$('dmax').value.trim(),cond=$('dcond').value,box=$('stores');box.textContent='';
+  var S=[
+   ['idealo','🏷️','idealo – Preisvergleich Neuware','https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q='+q,'n'],
+   ['gs','🔎','Google Shopping','https://www.google.com/search?tbm=shop&q='+q,'n'],
+   ['amz','📦','Amazon','https://www.amazon.de/s?k='+q,'n'],
+   ['ebay','🛒','eBay','https://www.ebay.de/sch/i.html?_nkw='+q+(mx?'&_udhi='+encodeURIComponent(mx):'')+(cond==='Neu'?'&LH_ItemCondition=1000':cond==='Gebraucht'?'&LH_ItemCondition=3000':''),'g'],
+   ['ka','📍','Kleinanzeigen','https://www.kleinanzeigen.de/s-suchanfrage.html?keywords='+q,'g'],
+   ['vin','👗','Vinted (Kleidung, Schuhe)','https://www.vinted.de/catalog?search_text='+q+(mx?'&price_to='+encodeURIComponent(mx):''),'g'],
+   ['cm','🃏','Cardmarket (Sammelkarten)','https://www.cardmarket.com/de/Pokemon/Products/Search?searchString='+q,'c']];
+  if(cond==='Gebraucht')S.sort(function(a,b){return (b[4]==='g')-(a[4]==='g')});
+  S.forEach(function(s){var a=mk('a','store');a.href=s[3];a.target='_blank';a.rel='noopener noreferrer';
+    a.appendChild(mk('div','',s[1]+' '+s[2]));a.appendChild(mk('span','',s[4]==='g'?'Gebraucht ↗':s[4]==='c'?'Karten ↗':'Neu ↗'));box.appendChild(a)});
+  if(mx)box.appendChild(mk('p','hint','Höchstpreis wird bei eBay und Vinted automatisch gesetzt. Bei den anderen Shops filterst du ihn direkt auf der Seite.'));
+  var w=mk('p','tip','⚠️ Ist ein Angebot auffällig billig oder kommt es von einem unbekannten Verkäufer? Prüfe es zuerst: ');var l=mk('a','','Zum Echtheits-Check');l.href='#pruefen';l.style.color='var(--b)';l.style.fontWeight='700';w.appendChild(l);box.appendChild(w);
+  $('pcard').hidden=false};
+$('pcGo').onclick=async function(){
+  var e=$('pcErr'),o=$('pcOut'),btn=$('pcGo');e.textContent='';o.textContent='';
+  var off=$('doff').value.trim();if(!off||!dq.value.trim()){e.textContent='Bitte Produkt und gefundenen Preis eintragen.';return}
+  var sm=null;try{sm=await claude.use('sample')}catch(x){}
+  if(!sm){e.textContent='Die KI-Funktion ist hier nicht verfügbar. Öffne die Seite direkt in Claude.';return}
+  btn.disabled=true;btn.textContent='Einen Moment …';
+  var p='Du bist ein erfahrener Preis- und Betrugsexperte für den deutschen Markt. Produkt: '+dq.value.trim()+'. Zustand: '+$('dcond').value+'. Gefundener Preis: '+off+' €. Schätze aus deinem Wissen, was ein typischer realistischer Preisbereich in Euro ist, und ob der gefundene Preis normal, günstig oder verdächtig niedrig ist. Du hast keine Live-Daten: sage das offen, nenne Unsicherheit und erfinde keine genauen Marktpreise. Antworte NUR mit JSON auf Deutsch: {"preisbereich":"z. B. ca. 90–130 €","einschaetzung":"normal|günstig|verdächtig niedrig|zu teuer|unklar","begruendung":"2-3 Sätze","warnzeichen":["..."],"tipps":["..."]}';
+  try{var r=await sm.json(p,{modelTier:'default',cache:false});var c=mk('div','tip');c.appendChild(mk('b','','Geschätzter Preisbereich: '+(r.preisbereich||'unklar')));c.appendChild(mk('div','','Einschätzung: '+(r.einschaetzung||'unklar')));if(r.begruendung)c.appendChild(mk('p','',r.begruendung));sec(c,'🚩 Warnzeichen',r.warnzeichen,'red');sec(c,'💡 Tipps',r.tipps);o.appendChild(c)}
+  catch(x){e.textContent=(x&&x.code==='not_granted')?'Ohne Erlaubnis kann die KI nicht arbeiten.':(x&&x.code==='rate_limited')?'Gerade zu viele Anfragen, bitte kurz warten.':('Das hat nicht geklappt: '+((x&&x.message)||'unbekannter Fehler'))}
+  btn.disabled=false;btn.textContent='Preis einschätzen'};
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js").catch(function (error) {
+      console.warn("Offline-Speicherung konnte nicht aktiviert werden:", error);
+    });
+  });
+}
+</script>
+</body>
+</html>
